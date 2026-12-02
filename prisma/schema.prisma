@@ -1,0 +1,66 @@
+generator client {
+ provider = "prisma-client-js"
+}
+datasource db {
+ provider = "postgresql"
+ url = env("DATABASE_URL")
+}
+model Product {
+ id String @id @default(cuid())
+ name String
+ description String
+ category String
+ brand String
+ price Int
+ stock Int
+ image String @default("")
+ active Boolean @default(true)
+ createdAt DateTime @default(now())
+ items OrderItem[]
+}
+model Admin {
+ id String @id @default(cuid())
+ email String @unique
+ password String
+}
+model Order {
+ id String @id @default(cuid())
+ name String
+ email String
+ phone String
+ address String
+ city String
+ method String
+ status String @default("PENDING")
+ paymentStatus String @default("UNPAID")
+ total Int
+ shipping Int
+ currency String @default("PKR")
+ createdAt DateTime @default(now())
+ items OrderItem[]
+}
+model OrderItem {
+ id String @id @default(cuid())
+ orderId String
+ order Order @relation(fields:[orderId], references:[id])
+ productId String
+ product Product @relation(fields:[productId], references:[id])
+ name String
+ quantity Int
+ price Int
+}
+model Setting {
+ id Int @id @default(1)
+ brand String @default("OneX Store")
+ tagline String @default("Technology. Elevated.")
+ shipping Int @default(250)
+ bankDetails String @default("")
+ contact String @default("")
+ market String @default("Pakistan")
+}
+model Audit {
+ id String @id @default(cuid())
+ action String
+ actor String
+ createdAt DateTime @default(now())
+}

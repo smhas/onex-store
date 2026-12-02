@@ -1,0 +1,1 @@
+import {db} from '../../lib/db';import Checkout from './ui';export default async function Page(){const s=await db.setting.findUnique({where:{id:1}});return <Checkout shipping={s?.shipping??250} bank={!!s?.bankDetails}/>}
